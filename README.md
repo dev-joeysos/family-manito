@@ -7,6 +7,16 @@
 - 용도: 우리 가족과 여자친구네 가족이 각각 따로 진행할 수 있게, 초대 코드마다 방을 나눴어요
 - 상태: **종료**. 지금 배포 주소에는 `closed/`의 종료 안내 화면만 떠요.
 
+## 화면
+
+| 시작 | 첫 화면 | 초대 | 내 마니또 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/01-intro.jpg" width="200"> | <img src="docs/02-home.jpg" width="200"> | <img src="docs/03-invite.jpg" width="200"> | <img src="docs/06-my-manito.jpg" width="200"> |
+| **편지 쓰기** | **오늘의 비밀 미션** | **도장판** | **공개일** |
+| <img src="docs/07-letter.jpg" width="200"> | <img src="docs/09-mission.jpg" width="200"> | <img src="docs/10-stamp.jpg" width="200"> | <img src="docs/11-reveal.jpg" width="200"> |
+
+> 화면 속 이름과 편지는 시험용으로 넣은 예시예요.
+
 ## 무엇을 했나
 
 | 단계 | 내용 |
@@ -27,6 +37,7 @@ api/index.js      Vercel 함수 하나 (Node, ESM)
 og.jpg            카톡 공유 미리보기 이미지
 vercel.json       보안 헤더
 closed/           종료 후 배포한 안내 화면과 410을 돌려주는 API
+docs/             README용 화면 캡처
 ```
 
 - **저장**: Upstash Redis(REST, 무료 요금제). 방마다 해시 하나(`manito:<code>`)에 설정, 참여자, 짝, 편지, 미션 기록을 저장하고 90일 뒤 자동으로 지워요. 값은 AES-256-GCM으로 암호화해요.
